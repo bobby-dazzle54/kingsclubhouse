@@ -1,6 +1,6 @@
 # King's Clubhouse — kingsclubhouse.co.uk
 
-Single-page venue-hire site for King's Clubhouse (KCS Old Boys RFC, Motspur Park, KT3).
+Venue-hire site: one homepage plus event landing pages for King's Clubhouse (KCS Old Boys RFC, Motspur Park, KT3).
 Hosted on **GitHub Pages** from the `main` branch; the custom domain is set by `CNAME`.
 
 ## What's here
@@ -8,6 +8,8 @@ Hosted on **GitHub Pages** from the `main` branch; the custom domain is set by `
 | Path | What it is |
 |---|---|
 | `index.html` | The whole site — one liquid-glass page (hero, events deck, spaces, enquiry form, what's on calendar, sign-up, FAQ, find us) |
+| `wakes-celebrations-of-life.html`, `birthday-parties.html`, `kids-parties.html`, `christenings-baby-showers.html`, `celebrations.html` | Event landing pages for search (served at `/wakes-celebrations-of-life` etc.). **Built by `_build/pages.py`: edit the `PAGES` list there and run `python3 _build/pages.py`, don't edit the .html files by hand.** It also rewrites `sitemap.xml` |
+| `pages.js` | Menu, header and sticky bar for the event pages (the homepage uses `site.js`) |
 | `config.js` | Where the site reads and posts: `API_BASE` (mapmyshift) + the Supabase fallback for the switch-over |
 | `staff/index.html` | Sends anyone opening the old staff area to mapmyshift |
 | `photos/` | The 18 venue photos (`.webp`) + `og.jpg` share image for link previews |
@@ -86,3 +88,10 @@ At the registrar for `kingsclubhouse.co.uk`:
 | CNAME | `www` | `bobby-dazzle54.github.io` |
 
 Then in the repo: Settings → Pages → Custom domain `kingsclubhouse.co.uk` → tick **Enforce HTTPS** once the DNS check passes.
+
+## Search (SEO) set-up — 18 Dec 2026
+
+- Homepage: title "Party & Function Room Hire, New Malden | King's Clubhouse"; the H1 carries the search line as its small eyebrow ("Party venue hire in Motspur Park, New Malden") above the brand line; `EventVenue` structured data in the `<head>`; pill links to the event pages under the events deck and in the footer.
+- Event pages link to the form as `/?event=kids#enquire`; a small script at the bottom of `index.html` pre-selects that event type.
+- New event page: add an entry to `PAGES` in `_build/pages.py` (slug, title, description, H1, copy, three photo cards, facts, FAQ), run the script, commit. Every fact must already be on the homepage.
+- The styles for all of this are the `SEO PAGES` block at the end of `site.css`.
